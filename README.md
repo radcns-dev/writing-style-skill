@@ -13,19 +13,7 @@ RADCNS 플러그인을 세트로 설치하려면 `radcns-dev` 목록을 추가�
 /plugin install writing-style@radcns-dev
 ```
 
-이 저장소만 따로 받을 수도 있다. 사내 GitLab 이나 GitHub 중 하나에서 받는다. 둘 다 마켓플레이스 이름이 `radcns-dev` 라서 하나만 추가한다.
-
-```
-# 사내 GitLab
-/plugin marketplace add http://(사내 GitLab)/ai-set/writing-style.git
-
-# GitHub
-/plugin marketplace add https://github.com/radcns-ext/ai-writing-style.git
-
-/plugin install writing-style@radcns-dev
-```
-
-아직 push 안 한 변경을 써보고 싶으면 로컬 경로로 추가해도 된다. 이미 `radcns-dev` 를 추가해 뒀다면 `/plugin marketplace remove radcns-dev` 로 먼저 지운다.
+아직 push 안 한 변경을 써보고 싶으면 로컬 경로로 추가해도 된다. 이 저장소의 목록 이름도 `radcns-dev` 라서, 이미 `radcns-dev` 를 추가해 뒀다면 `/plugin marketplace remove radcns-dev` 로 먼저 지운다.
 
 ```
 /plugin marketplace add /path/to/writing-style
