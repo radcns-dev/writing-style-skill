@@ -1,4 +1,4 @@
-# writing-style — 커밋 메시지·주석 문체 스킬
+# writing-style-skill — 커밋 메시지·주석 문체 스킬
 
 Claude Code 가 커밋 메시지와 코드 주석을 **사람이 쓴 것처럼** 남기게 해주는 스킬이다. 납품용 repo 로 코드를 옮기면서 커밋까지 정리해주는 `deliver` 스킬도 같이 들어 있다.
 톤은 옆자리 동료한테 설명하듯, 보고서처럼 딱딱하지 않게 잡는다.
@@ -6,30 +6,41 @@ Claude Code 가 커밋 메시지와 코드 주석을 **사람이 쓴 것처럼**
 
 ## 설치
 
-RADCNS 플러그인을 세트로 설치하려면 `radcns-dev` 목록을 추가한다. 다른 플러그인(`deliverable-docs`, `mem-janitor`)도 같은 목록에서 받는다.
+RADCNS 플러그인을 세트로 설치하려면 `radcns-dev` 목록을 추가한다. 다른 플러그인(`deliverable-docs-skill`, `mem-janitor`)도 같은 목록에서 받는다.
 
 ```
 /plugin marketplace add radcns-dev/marketplace
-/plugin install writing-style@radcns-dev
+/plugin install writing-style-skill@radcns-dev
 ```
 
-아직 push 안 한 변경을 써보고 싶으면 로컬 경로로 추가해도 된다. 이 저장소의 목록 이름도 `radcns-dev` 라서, 이미 `radcns-dev` 를 추가해 뒀다면 `/plugin marketplace remove radcns-dev` 로 먼저 지운다.
+아직 push 안 한 변경을 써보고 싶으면 로컬 경로로 추가해도 된다. 이 저장소의 목록 이름은 플러그인 이름과 같은 `writing-style-skill` 이라 `radcns-dev` 목록과 겹치지 않는다. 다만 같은 플러그인을 두 목록에서 함께 설치하지는 않는다.
 
 ```
-/plugin marketplace add /path/to/writing-style
-/plugin install writing-style@radcns-dev
+/plugin marketplace add /path/to/writing-style-skill
+/plugin install writing-style-skill@writing-style-skill
 ```
 
 설치하면 모든 프로젝트에서 자동으로 잡힌다. 설치나 업데이트 뒤에는 Claude Code 를 다시 시작해야 반영된다.
 
-업데이트는 이렇게 한다. 반영이 안 되면 `/plugin uninstall writing-style` 후 다시 설치한다.
+업데이트는 이렇게 한다. 반영이 안 되면 `/plugin uninstall writing-style-skill` 후 다시 설치한다.
 
 ```
 /plugin marketplace update radcns-dev
-/plugin update writing-style
+/plugin update writing-style-skill
 ```
 
-플러그인 없이 쓰려면 `skills/` 아래 폴더(`writing-style/`, `deliver/`)를 `~/.claude/skills/` 나 프로젝트 `.claude/skills/` 에 복사한다. 이때 deliver 는 `/writing-style:deliver` 가 아니라 `/deliver` 로 부른다.
+플러그인 없이 쓰려면 `skills/` 아래 폴더(`writing-style/`, `deliver/`)를 `~/.claude/skills/` 나 프로젝트 `.claude/skills/` 에 복사한다. 이때 deliver 는 `/writing-style-skill:deliver` 가 아니라 `/deliver` 로 부른다.
+
+### 이름이 바뀌었다 (1.3.0)
+
+플러그인 이름이 `writing-style` 에서 `writing-style-skill` 로 바뀌었다. 스킬 폴더 이름(`skills/writing-style`, `skills/deliver`)은 그대로라서, 부르는 이름은 `<플러그인>:<스킬>` 의 앞부분만 달라진다.
+
+| 스킬 | 예전 | 지금 |
+|---|---|---|
+| deliver (직접 호출) | `/writing-style:deliver` | `/writing-style-skill:deliver` |
+| writing-style (자동) | `writing-style:writing-style` | `writing-style-skill:writing-style` |
+
+예전 이름으로 설치해 둔 곳은 `/plugin uninstall writing-style@radcns-dev` 로 지우고 새 이름으로 설치한다.
 
 ## 언제 발동하나
 
@@ -38,7 +49,7 @@ RADCNS 플러그인을 세트로 설치하려면 `radcns-dev` 목록을 추가�
 | 커밋 메시지를 쓸 때 | "커밋해줘", "커밋 메시지 써줘", "이거 커밋 나눠서" |
 | 주석을 달거나 정리할 때 | "주석 달아줘", "주석 정리해줘", "comment" |
 | 방어 코드·엣지 케이스·비직관 로직을 쓸 때 | 별도 요청 없이 코드 작성 중 자동 적용 |
-| 납품용 repo 로 옮길 때 (직접 호출만) | `/writing-style:deliver A/A1 -> B/B1` |
+| 납품용 repo 로 옮길 때 (직접 호출만) | `/writing-style-skill:deliver A/A1 -> B/B1` |
 
 ---
 
@@ -296,7 +307,7 @@ List<Season> list = repo.findActive(pageable);
 
 ---
 
-## 3. 납품 repo 로 옮기기 — `/writing-style:deliver`
+## 3. 납품 repo 로 옮기기 — `/writing-style-skill:deliver`
 
 개발 repo 의 커밋을 **하나씩 따라가며** 납품용 repo 로 옮긴다. source 커밋 하나가 target 커밋 하나가 되고, 메시지는 원래 메시지를 바탕으로 위 커밋 규칙에 맞게 다시 쓴다. 자동으로 발동하지 않고 직접 불렀을 때만 돈다.
 
@@ -310,11 +321,11 @@ workspace/          ← 여기서 claude 실행
 ```
 
 ```
-/writing-style:deliver A/A1 -> B/B1
-/writing-style:deliver A/A1 -> B/B1, A/A2 -> B/B2
-/writing-style:deliver A/A1 -> B/B1, C -> B/C1          # 다른 repo 를 같은 납품 repo 로
-/writing-style:deliver C -> D                           # repo 통째로
-/writing-style:deliver A/A1 -> B/B1 --from v1.3.0       # 이 시점 다음부터
+/writing-style-skill:deliver A/A1 -> B/B1
+/writing-style-skill:deliver A/A1 -> B/B1, A/A2 -> B/B2
+/writing-style-skill:deliver A/A1 -> B/B1, C -> B/C1          # 다른 repo 를 같은 납품 repo 로
+/writing-style-skill:deliver C -> D                           # repo 통째로
+/writing-style-skill:deliver A/A1 -> B/B1 --from v1.3.0       # 이 시점 다음부터
 ```
 
 - `X -> Y` 는 X 안의 내용이 Y 안에 그대로 들어간다는 뜻이다. Y 는 아직 없는 폴더여도 된다.

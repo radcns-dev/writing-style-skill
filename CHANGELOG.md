@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+- 플러그인 이름을 `writing-style-skill` 로 바꿨다(스킬만 든 플러그인은 이름 끝에 `-skill` 을 붙이는 규칙). 스킬 내용과 스킬 폴더 이름은 그대로다.
+- deliver 를 부르는 이름이 `/writing-style:deliver` 에서 `/writing-style-skill:deliver` 로 바뀌었다.
+- 이 저장소의 로컬 시험용 목록 이름을 `radcns-dev` 에서 `writing-style-skill` 로 바꿨다. 세트 목록(`radcns-dev`)과 이름이 겹치지 않게 하기 위해서다.
+
 ## 1.2.0 — 2026-10-13
 - deliver 를 `A/A1 -> B/B1` 처럼 경로 쌍으로 부르게 바꿨다. repo 가 여러 개 모인 작업 폴더에서 바로 쓸 수 있고, 쉼표로 여러 쌍을 한 번에 넘길 수 있다. 같은 source 에서 같은 target 으로 가는 쌍은 한 번에 처리한다.
 - 기준점을 source repo 와 경로 조합마다 따로 저장한다. 여러 source 를 한 납품 repo 에 넣어도 서로 덮어쓰지 않는다.

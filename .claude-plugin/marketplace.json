@@ -1,18 +1,18 @@
 {
-  "name": "radcns-dev",
+  "name": "writing-style-skill",
   "owner": {
     "name": "RADCNS"
   },
   "metadata": {
-    "description": "커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기게 하는 Claude Code 스킬",
-    "version": "1.2.0"
+    "description": "writing-style-skill 를 로컬 폴더에서 바로 설치해 시험하기 위한 목록(RADCNS)",
+    "version": "1.3.0"
   },
   "plugins": [
     {
-      "name": "writing-style",
+      "name": "writing-style-skill",
       "source": "./",
       "description": "커밋 메시지 문체 + 주석 컨벤션 + 납품 repo 커밋 이관 (스킬 2개)",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "RADCNS"
       }

@@ -1,7 +1,7 @@
 {
-  "name": "writing-style",
+  "name": "writing-style-skill",
   "description": "커밋 메시지 문체 + 주석 컨벤션 + 납품 repo 커밋 이관",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": {
     "name": "RADCNS"
   },
