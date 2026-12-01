@@ -6,7 +6,14 @@ Claude Code 가 커밋 메시지와 코드 주석을 **사람이 쓴 것처럼**
 
 ## 설치
 
-사내 GitLab 이나 GitHub 중 하나에서 받는다. 둘 다 마켓플레이스 이름이 `radcns-dev` 라서 하나만 추가한다.
+RADCNS 플러그인을 세트로 설치하려면 `radcns-dev` 목록을 추가한다. 다른 플러그인(`deliverable-docs`, `mem-janitor`)도 같은 목록에서 받는다.
+
+```
+/plugin marketplace add radcns-dev/marketplace
+/plugin install writing-style@radcns-dev
+```
+
+이 저장소만 따로 받을 수도 있다. 사내 GitLab 이나 GitHub 중 하나에서 받는다. 둘 다 마켓플레이스 이름이 `radcns-dev` 라서 하나만 추가한다.
 
 ```
 # 사내 GitLab
