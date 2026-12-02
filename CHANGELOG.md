@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1 — 2026-12-02
+- 라이선스를 MIT 로 정했다. `LICENSE` 를 넣었다.
+
 ## 1.4.0 — 2026-12-02
 - 플러그인 이름을 `radcns-writing-style` 으로 바꿨다. RADCNS 플러그인은 `radcns-<이름>` 으로 맞추기로 했다. 저장소 이름과 스킬 내용, 스킬 폴더 이름은 그대로다.
 - 부르는 이름이 `/writing-style-skill:deliver` 에서 `/radcns-writing-style:deliver` 로, `writing-style-skill:writing-style` 에서 `radcns-writing-style:writing-style` 로 바뀌었다.

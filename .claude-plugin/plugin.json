@@ -1,7 +1,7 @@
 {
   "name": "radcns-writing-style",
   "description": "커밋 메시지 문체 + 주석 컨벤션 + 납품 repo 커밋 이관",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": {
     "name": "RADCNS"
   },
@@ -10,5 +10,6 @@
     "comment",
     "convention",
     "korean"
-  ]
+  ],
+  "license": "MIT"
 }

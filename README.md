@@ -377,3 +377,7 @@ target 에 커밋 안 된 변경이 있으면 이번 납품분과 섞이지 않�
   ```json
   { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
   ```
+
+## 라이선스
+
+MIT. `LICENSE` 참고.

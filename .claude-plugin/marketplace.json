@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "radcns-writing-style 를 로컬 폴더에서 바로 설치해 시험하기 위한 목록(RADCNS)",
-    "version": "1.4.0"
+    "version": "1.4.1"
   },
   "plugins": [
     {
       "name": "radcns-writing-style",
       "source": "./",
       "description": "커밋 메시지 문체 + 주석 컨벤션 + 납품 repo 커밋 이관 (스킬 2개)",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "author": {
         "name": "RADCNS"
       }
