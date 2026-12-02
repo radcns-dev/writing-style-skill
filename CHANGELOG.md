@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 — 2026-12-02
+- 플러그인 이름을 `radcns-writing-style` 으로 바꿨다. RADCNS 플러그인은 `radcns-<이름>` 으로 맞추기로 했다. 저장소 이름과 스킬 내용, 스킬 폴더 이름은 그대로다.
+- 부르는 이름이 `/writing-style-skill:deliver` 에서 `/radcns-writing-style:deliver` 로, `writing-style-skill:writing-style` 에서 `radcns-writing-style:writing-style` 로 바뀌었다.
+- 로컬 시험용 목록 이름도 `radcns-writing-style` 으로 바꿨다.
+
 ## 1.3.0 — 2026-12-01
 - 플러그인 이름을 `writing-style-skill` 로 바꿨다(스킬만 든 플러그인은 이름 끝에 `-skill` 을 붙이는 규칙). 스킬 내용과 스킬 폴더 이름은 그대로다.
 - deliver 를 부르는 이름이 `/writing-style:deliver` 에서 `/writing-style-skill:deliver` 로 바뀌었다.
